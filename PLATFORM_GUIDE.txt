@@ -1,0 +1,59 @@
+===========================================
+Transfer Pricing Intelligence Platform
+===========================================
+
+✅ RUNNING SERVICES:
+-------------------
+1. TP Calculation Engine:    http://localhost:8081
+2. Risk Analysis Engine:      http://localhost:8082
+3. PostgreSQL Database:       localhost:5432
+4. Redis Cache:              localhost:6379
+5. Kafka:                    localhost:9092
+6. Elasticsearch:            http://localhost:9200
+7. MinIO Console:            http://localhost:9001 (tp_admin/Tp@2024Secure!)
+
+API ENDPOINTS:
+-------------
+TP Engine:
+  GET  /api/v1/tp/info                    - Service information
+  POST /api/v1/tp/analyze/{id}/{year}     - Run TP analysis
+  GET  /api/v1/tp/result/{analysisId}     - Get analysis result
+
+Risk Engine:
+  GET  /                                   - Service info
+  GET  /health                            - Health check
+  POST /api/v1/analyze-risk               - Single entity risk analysis
+  POST /api/v1/batch-analyze              - Batch risk analysis
+  GET  /api/v1/benchmark/{industry}       - Industry benchmarks
+
+TEST COMMANDS:
+-------------
+# Quick risk check
+curl -X POST http://localhost:8082/api/v1/analyze-risk \
+  -H "Content-Type: application/json" \
+  -d '{"entity_id":"test","fiscal_year":2024,"revenue":10000000,"operating_profit":1000000,"operating_assets":5000000,"industry_code":"MANUFACTURING","country_code":"US"}'
+
+# View logs
+docker-compose -f docker-compose.working.yml logs -f
+
+# Stop all services
+docker-compose -f docker-compose.working.yml down
+
+# Restart services
+docker-compose -f docker-compose.working.yml up -d
+
+MONITORING:
+----------
+- Real-time monitor: ./monitor_platform.sh
+- Container stats: docker stats
+- Service logs: docker-compose logs -f [service-name]
+
+NEXT STEPS:
+----------
+1. Run sample data: ./load_sample_data.sh
+2. Monitor platform: ./monitor_platform.sh
+3. Check logs: docker-compose logs -f risk-engine
+4. Add more entities via the API
+5. Integrate with your ERP system
+
+===========================================

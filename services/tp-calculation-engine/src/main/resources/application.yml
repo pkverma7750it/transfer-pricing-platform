@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: tp-calculation-engine
+  datasource:
+    url: jdbc:postgresql://postgres:5432/tp_platform
+    username: tp_admin
+    password: Tp@2024Secure!
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: true
+
+server:
+  port: 8081
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.tp.platform: DEBUG
+    org.springframework.web: INFO
+
+jwt:
+  secret: TP2024SuperSecretKeyForJWTTokenGenerationMustBeVeryLongAndSecure64!
+  expiration: 86400000

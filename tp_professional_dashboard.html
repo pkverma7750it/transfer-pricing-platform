@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transfer Pricing Intelligence Platform</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .login-card {
+            max-width: 400px;
+            margin: 100px auto;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 10px;
+        }
+        button:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .risk-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        .risk-LOW { background: #d4edda; color: #155724; }
+        .risk-MEDIUM { background: #fff3cd; color: #856404; }
+        .risk-HIGH { background: #f8d7da; color: #721c24; }
+        .risk-CRITICAL { background: #f5c6cb; color: #721c24; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .metric {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        .metric-value { font-size: 28px; font-weight: bold; color: #667eea; }
+        .hidden { display: none; }
+        .alert { padding: 15px; border-radius: 8px; margin-bottom: 15px; }
+        .alert-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .alert-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">🏢 Transfer Pricing Intelligence Platform</div>
+        <div id="userInfo"></div>
+    </div>
+    
+    <div class="container">
+        <!-- Login Section -->
+        <div id="loginSection" class="card login-card">
+            <h2 style="text-align: center; margin-bottom: 20px;">🔐 Login to Platform</h2>
+            <input type="text" id="username" placeholder="Username" value="admin">
+            <input type="password" id="password" placeholder="Password" value="admin123">
+            <button onclick="login()">Login</button>
+            <div style="margin-top: 15px; font-size: 12px; text-align: center;">
+                <strong>Demo Credentials:</strong><br>
+                Admin: admin/admin123 | Analyst: analyst/analyst123 | Auditor: auditor/auditor123
+            </div>
+            <div id="loginMessage"></div>
+        </div>
+        
+        <!-- Dashboard Section -->
+        <div id="dashboardSection" class="hidden">
+            <div class="grid-2">
+                <div class="card">
+                    <h3>📊 Entity Risk Analysis</h3>
+                    <input type="text" id="entityId" placeholder="Entity ID" value="TEST-001">
+                    <input type="number" id="revenue" placeholder="Revenue (USD)" value="25000000">
+                    <input type="number" id="profit" placeholder="Operating Profit" value="2500000">
+                    <input type="number" id="assets" placeholder="Operating Assets" value="12000000">
+                    <select id="industry">
+                        <option value="MANUFACTURING">Manufacturing</option>
+                        <option value="TECHNOLOGY">Technology</option>
+                        <option value="RETAIL">Retail</option>
+                        <option value="SERVICES">Services</option>
+                    </select>
+                    <select id="country">
+                        <option value="US">USA</option>
+                        <option value="IN">India</option>
+                        <option value="CN">China</option>
+                        <option value="DE">Germany</option>
+                        <option value="SG">Singapore</option>
+                    </select>
+                    <button onclick="analyzeRisk()">Analyze Risk</button>
+                </div>
+                
+                <div class="card">
+                    <h3>📈 Risk Result</h3>
+                    <div id="riskResult">
+                        <p style="color: #666;">Click "Analyze Risk" to see results</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>🚀 Quick Actions</h3>
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                    <button onclick="testScenario('us')" style="background: #28a745;">🇺🇸 US Manufacturing</button>
+                    <button onclick="testScenario('india')" style="background: #ffc107; color:#333;">🇮🇳 India Tech</button>
+                    <button onclick="testScenario('china')" style="background: #dc3545;">🇨🇳 China High Risk</button>
+                    <button onclick="getBenchmark()" style="background: #17a2b8;">📊 Get Benchmark</button>
+                    <button onclick="logout()" style="background: #6c757d;">🚪 Logout</button>
+                </div>
+            </div>
+            
+            <div id="benchmarkResult" class="card hidden"></div>
+        </div>
+    </div>
+    
+    <script>
+        let authToken = null;
+        let currentUser = null;
+        
+        async function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            try {
+                const response = await fetch('http://localhost:8082/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    authToken = data.token;
+                    currentUser = data;
+                    
+                    document.getElementById('userInfo').innerHTML = `
+                        <span>Welcome, ${data.username} (${data.role})</span>
+                        <button onclick="logout()" style="width: auto; margin-left: 10px; padding: 5px 15px;">Logout</button>
+                    `;
+                    document.getElementById('loginSection').classList.add('hidden');
+                    document.getElementById('dashboardSection').classList.remove('hidden');
+                    showMessage('loginMessage', 'Login successful!', 'success');
+                } else {
+                    const error = await response.json();
+                    showMessage('loginMessage', 'Login failed: ' + error.detail, 'error');
+                }
+            } catch (error) {
+                showMessage('loginMessage', 'Connection error: ' + error.message, 'error');
+            }
+        }
+        
+        async function analyzeRisk() {
+            const data = {
+                entity_id: document.getElementById('entityId').value,
+                fiscal_year: 2024,
+                revenue: parseFloat(document.getElementById('revenue').value),
+                operating_profit: parseFloat(document.getElementById('profit').value),
+                operating_assets: parseFloat(document.getElementById('assets').value),
+                industry_code: document.getElementById('industry').value,
+                country_code: document.getElementById('country').value
+            };
+            
+            try {
+                const response = await fetch('http://localhost:8082/api/v1/analyze-risk', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    displayRiskResult(result);
+                } else {
+                    document.getElementById('riskResult').innerHTML = '<div class="alert alert-error">Failed to analyze risk</div>';
+                }
+            } catch (error) {
+                document.getElementById('riskResult').innerHTML = `<div class="alert alert-error">Error: ${error.message}</div>`;
+            }
+        }
+        
+        function displayRiskResult(result) {
+            document.getElementById('riskResult').innerHTML = `
+                <div class="metric">
+                    <div class="metric-value">${result.risk_score}</div>
+                    <div>Risk Score (0-1000)</div>
+                </div>
+                <div style="margin: 15px 0;">
+                    <span class="risk-badge risk-${result.risk_level}">${result.risk_level} RISK</span>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">${result.operating_margin}%</div>
+                    <div>Operating Margin</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">${result.benchmark_range}</div>
+                    <div>Industry Benchmark</div>
+                </div>
+                <div style="margin-top: 15px;">
+                    <strong>Risk Factors:</strong>
+                    <ul>${result.risk_factors.map(f => `<li>${f}</li>`).join('')}</ul>
+                </div>
+                <div style="margin-top: 15px;">
+                    <strong>Recommendations:</strong>
+                    <ul>${result.recommendations.map(r => `<li>${r}</li>`).join('')}</ul>
+                </div>
+            `;
+        }
+        
+        async function getBenchmark() {
+            try {
+                const response = await fetch('http://localhost:8082/api/v1/benchmark/TECHNOLOGY', {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    const resultDiv = document.getElementById('benchmarkResult');
+                    resultDiv.innerHTML = `
+                        <h3>Technology Industry Benchmark</h3>
+                        <p><strong>Margin Range:</strong> ${data.benchmark_margin_range[0]}% - ${data.benchmark_margin_range[1]}%</p>
+                        <p><strong>ROA Range:</strong> ${data.benchmark_roa_range[0]}% - ${data.benchmark_roa_range[1]}%</p>
+                        <p><strong>Target Margin:</strong> ${data.target_margin_percent}%</p>
+                    `;
+                    resultDiv.classList.remove('hidden');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+        
+        function testScenario(type) {
+            const scenarios = {
+                us: { entity: 'US-MFG-001', revenue: 50000000, profit: 6000000, assets: 25000000, industry: 'MANUFACTURING', country: 'US' },
+                india: { entity: 'IN-TECH-002', revenue: 8000000, profit: 400000, assets: 4000000, industry: 'TECHNOLOGY', country: 'IN' },
+                china: { entity: 'CN-HIGH-003', revenue: 5000000, profit: 150000, assets: 2000000, industry: 'TECHNOLOGY', country: 'CN' }
+            };
+            const s = scenarios[type];
+            document.getElementById('entityId').value = s.entity;
+            document.getElementById('revenue').value = s.revenue;
+            document.getElementById('profit').value = s.profit;
+            document.getElementById('assets').value = s.assets;
+            document.getElementById('industry').value = s.industry;
+            document.getElementById('country').value = s.country;
+            analyzeRisk();
+        }
+        
+        function logout() {
+            authToken = null;
+            currentUser = null;
+            document.getElementById('userInfo').innerHTML = '';
+            document.getElementById('loginSection').classList.remove('hidden');
+            document.getElementById('dashboardSection').classList.add('hidden');
+            document.getElementById('benchmarkResult').classList.add('hidden');
+        }
+        
+        function showMessage(elementId, message, type) {
+            const div = document.getElementById(elementId);
+            div.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+            setTimeout(() => div.innerHTML = '', 3000);
+        }
+    </script>
+</body>
+</html>
